@@ -1,0 +1,11 @@
+{
+  "name": "face-recognition-js",
+  "version": "1.0.0",
+  "description": "Projeto simples que dado uma foto, reconhece a mesma pessoa ou objeto através da camera e diz se é ou não a mesma pessoa/objeto. ",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Eng. Carlos Eduardo Ferreiro Corrêa",
+  "license": "ISC"
+}

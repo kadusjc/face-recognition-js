@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Face Recognition JS</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/blazeface"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+header h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #a78bfa, #60a5fa, #34d399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
+}
+
+header p {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  margin-top: 0.4rem;
+}
+
+.container {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 900px;
+  width: 100%;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 1.5rem;
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.card-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #94a3b8;
+}
+
+.reference-card {
+  flex: 0 0 auto;
+}
+
+.reference-card img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid rgba(167, 139, 250, 0.4);
+  box-shadow: 0 0 20px rgba(167, 139, 250, 0.15);
+}
+
+.camera-card {
+  flex: 1 1 480px;
+}
+
+.camera-card video {
+  width: 100%;
+  max-width: 480px;
+  border-radius: 12px;
+  border: 2px solid rgba(96, 165, 250, 0.4);
+  box-shadow: 0 0 20px rgba(96, 165, 250, 0.15);
+  display: block;
+}
+
+.status-container {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+#status {
+  font-size: 1.6rem;
+  font-weight: 700;
+  padding: 0.8rem 2.5rem;
+  border-radius: 50px;
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+#status.match {
+  background: rgba(52, 211, 153, 0.15);
+  border-color: rgba(52, 211, 153, 0.5);
+  color: #34d399;
+  box-shadow: 0 0 30px rgba(52, 211, 153, 0.2);
+}
+
+#status.no-match {
+  background: rgba(248, 113, 113, 0.15);
+  border-color: rgba(248, 113, 113, 0.5);
+  color: #f87171;
+  box-shadow: 0 0 30px rgba(248, 113, 113, 0.2);
+}
+
+#status.loading {
+  color: #94a3b8;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+footer {
+  margin-top: auto;
+  padding-top: 3rem;
+  font-size: 0.8rem;
+  color: #475569;
+}
+
+footer a {
+  color: #60a5fa;
+  text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  header h1 { font-size: 1.5rem; }
+  .container { gap: 1rem; }
+  .card { padding: 1rem; }
+  .reference-card img { width: 120px; height: 120px; }
+  #status { font-size: 1.2rem; padding: 0.6rem 1.5rem; }
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <h1>Face Recognition JS</h1>
+  <p>Reconhecimento facial em tempo real no navegador</p>
+</header>
+
+<div class="container">
+  <div class="card reference-card">
+    <span class="card-label">Referência</span>
+    <img id="reference" src="reference.jpg" alt="Imagem de referência"/>
+  </div>
+
+  <div class="card camera-card">
+    <span class="card-label">Câmera ao vivo</span>
+    <video id="video" autoplay muted playsinline></video>
+  </div>
+</div>
+
+<div class="status-container">
+  <div id="status" class="loading">Carregando modelos...</div>
+</div>
+
+<footer>
+  Feito com TensorFlow.js, BlazeFace &amp; MobileNet
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
